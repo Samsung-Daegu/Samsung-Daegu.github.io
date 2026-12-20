@@ -272,6 +272,13 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
   if (ending) feed.append(ending);
   const contact = feed.querySelector(':scope > .contact');
   if (contact) feed.append(contact);
+  // 법인 CEO 컨설팅 페이지는 두 번째(표지 바로 다음)와 끝에서 두 번째에 모두 둔다
+  if (ending) {
+    const cover = feed.querySelector(':scope > .cover');
+    const copy = ending.cloneNode(true);
+    copy.querySelectorAll('img').forEach(im => im.loading = 'eager');
+    if (cover) cover.after(copy); else feed.prepend(copy);
+  }
   const secs = [...feed.querySelectorAll(':scope > section')];
   {
     const items = secs.filter(x => x.classList.contains('prod') && !x.classList.contains('ending') && !x.classList.contains('contact'));
@@ -327,7 +334,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
     zReset();
     viewer.classList.remove('open');
     const api = apis.get(vProd);
-    if (api) api.go(vCur, false);
+    if (api && !api.shows(vCur)) api.go(vCur, false);
     const btn = vProd && vProd.querySelectorAll('.pg')[vCur];
     if (btn) btn.focus({ preventScroll: true });
   }
@@ -479,6 +486,32 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
   vtrack.addEventListener('pointerup', mouseUp);
   vtrack.addEventListener('pointercancel', mouseUp);
   vtrack.addEventListener('dragstart', e => e.preventDefault());
+  // 끌지 않고 한 번 누르면(클릭·터치) 확대 화면 닫기
+  let tap = null;
+  const tapPts = new Set();
+  vtrack.addEventListener('pointerdown', e => {
+    tapPts.add(e.pointerId);
+    if (tapPts.size === 1) tap = { x: e.clientX, y: e.clientY, t: e.timeStamp, left: vtrack.scrollLeft, multi: false };
+    else if (tap) tap.multi = true;
+  });
+  const tapEnd = e => {
+    tapPts.delete(e.pointerId);
+    if (!tap || tapPts.size) return;
+    const t = tap; tap = null;
+    if (e.type !== 'pointerup' || t.multi) return;
+    if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10 || e.timeStamp - t.t > 600) return;
+    if (Math.abs(vtrack.scrollLeft - t.left) > 10) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    ghostUntil = e.timeStamp + 700;
+    closeView();
+  };
+  // 닫은 직후 같은 터치로 생기는 '유령 클릭'이 아래 안내장을 다시 열거나 넘기지 않게 막기
+  let ghostUntil = 0;
+  document.addEventListener('click', e => {
+    if (e.timeStamp < ghostUntil) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  vtrack.addEventListener('pointerup', tapEnd);
+  vtrack.addEventListener('pointercancel', tapEnd);
   vtrack.addEventListener('scroll', () => {
     if (vTick) return;
     vTick = true;
@@ -544,7 +577,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
     }, { passive: true });
     const sizer = new ResizeObserver(layout);
     sizer.observe(track);
-    apis.set(prod, { go });
+    apis.set(prod, { go, shows: i => i >= cur && i < cur + per });
 
     // PC: 마우스로 끌어서 좌우로 넘기기
     let pd = null, justDragged = false;
