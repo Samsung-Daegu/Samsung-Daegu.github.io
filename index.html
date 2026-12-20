@@ -799,11 +799,12 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
     start();
     const ro = new ResizeObserver(() => { if (pick() && visible) start(false); layoutSub(); });
     ro.observe(cover);
+    let resumeOnReturn = false;
     const io = new IntersectionObserver(es => {
       for (const e of es) {
         const now = e.intersectionRatio >= 0.6;
-        if (now && !visible) start();
-        if (!now && visible) vid.pause();
+        if (now && !visible && resumeOnReturn) { const p = vid.play(); if (p && p.catch) p.catch(() => {}); }
+        if (!now && visible) { resumeOnReturn = !vid.paused && !vid.ended; vid.pause(); }
         visible = now;
       }
     }, { root: feed, threshold: [0, 0.6] });
