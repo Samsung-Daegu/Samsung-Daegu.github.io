@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>보험 상품 안내서</title>
+<meta name="claude:search" content="보험 상품 안내장 세 가지와 상품을 설명하는 컷만화를 휴대폰에서 보는 모바일 뷰어입니다. 기업 컨설팅 소개 영상 표지로 시작해 위아래로 넘기면 다른 상품이 나오고, 상품마다 안내장 네 장을 좌우로 밀어서 넘겨 보며, 안내장을 누르면 크게 열리고, 크게 본 상태에서도 좌우로 넘겨 다른 페이지를 볼 수 있습니다. 폴더블폰을 펼친 넓은 화면에서는 책처럼 두 장씩 나란히 보입니다. 짙은 브라운과 골드 톤 화면에 안내장 이미지가 카드처럼 놓인 세로 피드형 슬라이드 갤러리입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F8F4EE,#1C1410);--ink:light-dark(#2B1D16,#F3EADC);--sub:light-dark(#6E6158,#C8B497);--brown:#513528;--gold:#BD955A;--gold2:#D8BF7F;--line:light-dark(#E6DCCD,#3A2B22);--card:light-dark(#FFFFFF,#2A1E18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans KR',system-ui,sans-serif;overflow:hidden;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+button:focus-visible,.track:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.feed.drag{scroll-snap-type:none;user-select:none;cursor:grabbing}
+.feed img{-webkit-user-drag:none}
+.prod{height:100%;scroll-snap-align:start;scroll-snap-stop:always;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;container-type:size}
+header{flex:none;background:var(--brown);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 14px max(18px,env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#F3EADC}
+.pos{flex:none;font-size:13px;color:#D9C3A5}
+h2{margin:0;font-size:21px;line-height:1.3;font-weight:700;color:#fff}
+h2 small{display:block;margin-top:2px;font-size:13px;font-weight:500;line-height:1.4;color:#D9C3A5}
+.now{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.now p{margin:0;font-size:15px;color:#F3EADC}
+.count{flex:none;font-size:14px;font-weight:700;color:var(--brown);background:var(--gold2);border-radius:999px;padding:3px 12px}
+</style>
+<div class="feed" id="feed">
+
+<style>
+.cover{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;background:#2A2422}
+.cv-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#140E0A}
+@font-face{font-family:"CvSub";src:url(fonts/nskr-Regular.woff) format("woff");font-weight:400;font-display:block}
+@font-face{font-family:"CvSub";src:url(fonts/nskr-Medium.woff) format("woff");font-weight:500;font-display:block}
+.cv-grad{position:absolute;pointer-events:none;opacity:0}
+.cv-sub{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:1}
+.cv-sub>div{position:absolute;left:0;right:0;text-align:center;line-height:1;white-space:nowrap;font-family:"CvSub","Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#fff}
+.cv-lab{color:#EBD3AC!important}
+.cv-lab span{display:inline-block}
+.cv-lab i{position:absolute;height:1px;background:rgba(235,211,172,.6)}
+.cv-l1{font-weight:400}
+.cv-l2{font-weight:500}
+.cv-ui{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));padding:0 max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:8px;z-index:2}
+.cover .cv-row{justify-content:space-between;align-items:center}
+.cv-row .cv-btn::before{content:none}
+.cv-btn svg{width:22px;height:22px}
+.cv-bar{height:30px;display:flex;align-items:center;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.cv-rail{position:relative;flex:1;height:5px;border-radius:999px;background:rgba(255,255,255,.38);box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.cv-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit;background:var(--gold2)}
+.cv-knob{position:absolute;top:50%;left:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:2px solid var(--brown);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.cv-bar:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+#cvPlay svg{display:none}
+#cvPlay[data-s=play] .i-play,#cvPlay[data-s=pause] .i-pause,#cvPlay[data-s=replay] .i-replay{display:block}
+#cvMute .off{display:none}
+#cvMute[aria-pressed=true] .on{display:none}
+#cvMute[aria-pressed=true] .off{display:block}
+</style>
+<section class="cover" aria-label="표지">
+<video class="cv-vid" id="cvVid" muted playsinline preload="auto" poster="images/cv-v.jpg" aria-label="표지 영상: 기업 컨설팅 소개, 30초, 배경음악"></video>
+<audio id="cvBgm" preload="auto" muted></audio>
+<div class="cv-grad" id="cvGrad"></div>
+<div class="cv-sub" id="cvSub"><div class="cv-lab"><i></i><span>기업컨설팅</span><i></i></div><div class="cv-l1">기업의 오늘을 지키고,</div><div class="cv-l2">내일의 가치를 설계합니다.</div></div>
+<div class="cv-ui">
+<div class="cv-bar" id="cvBar" role="slider" tabindex="0" aria-label="영상 재생 위치" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" aria-valuetext="0초"><div class="cv-rail"><i class="cv-fill" id="cvFill"></i><b class="cv-knob" id="cvKnob"></b></div></div>
+<div class="vnav cv-row">
+<button class="arrow cv-btn" id="cvPlay" type="button" data-s="pause" aria-label="일시정지"><svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg><svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"></path></svg><svg class="i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg></button>
+<button class="arrow down" type="button" aria-label="아래 화면으로"></button>
+<button class="arrow cv-btn" id="cvMute" type="button" aria-label="소리 켜기" aria-pressed="true"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="m16 9 6 6"></path><path d="m22 9-6 6"></path></svg></button>
+</div>
+</div>
+</section>
+
+<section class="prod" aria-label="상품 1, 삼성 기업재해보장보험" data-short="기업재해보장보험">
+<header>
+<div class="top"><div class="tags"><span>기업보험</span><span>재해보험</span></div><span class="pos">상품 1 / 3</span></div>
+<h2>삼성 기업재해보장보험<small>(2607)(무배당)</small></h2>
+<div class="now"><p class="cap">만화 · 산재보험이면 충분할까?</p><span class="count">1 / 7</span></div>
+</header>
+<main>
+<div class="vnav"><button class="arrow up" type="button" aria-label="위 화면으로"></button></div>
+<div class="stage"><div class="track" tabindex="0" aria-label="기업재해보장보험 안내장, 좌우로 넘겨 보세요">
+<figure class="slide on" data-cap="만화 · 산재보험이면 충분할까?"><img src="images/m-1.jpg" alt="1페이지, 만화 '딱 한 뼘 차이! 산재보험이면 충분할까?': 창고에서 떨어진 상자를 아슬아슬하게 피한 직원과, 산재보험만으로 충분한지 묻는 대표에게 회사 과실이 있으면 회사가 더 배상해야 할 수 있다고 설명하는 컨설턴트. 사망 사고를 가정한 예시(30세 남성, 월 급여 300만 원, 정년 60세, 가동연한 65세, 본인 과실 20%)에서 민사상 손해배상액 4억 6,611만 원, 산재보험 급여 1억 4,208만 원, 두 금액의 차이 3억 2,403만 원. 삼성생명 상품안내장 2쪽 기준." width="1323" height="1869"></figure>
+<figure class="slide" data-cap="만화 · 배상금만큼 보험금이 나올까?"><img src="images/m-2.jpg" alt="2페이지, 만화 '배상금만큼 보험금이 나올까?': 보험이 배상금을 전부 대신 내주는지 묻는 대표에게, 약관에 정한 조건에 따라 약정한 보험금을 지급하며 해당 특약에 가입하면 재해로 인한 골절이나 수술도 보장받을 수 있고, 수익자가 회사라면 보험금은 회사가 직접 받는다고 설명하는 컨설턴트. 재해사망 보장 예시(제조업, 위험 3등급, 상해위험 중, 1종 60% 환급형, 10년 만기 전기납, 안내장 4쪽 특약 포함)에서 산재 중 재해사망 1억 9천만 원, 산재 이외의 재해사망 1억 4천만 원. 사망보험금 수익자는 업무상 사망과 업무 외 사망을 구분해 정함. 삼성생명 상품안내장 3~4쪽 기준." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="만화 · 직원이 퇴사하면? 만기가 오면?"><img src="images/m-3.jpg" alt="3페이지, 만화 '직원이 퇴사하면? 만기가 오면?': 피보험자를 바꾸면 만기까지 계약을 유지할 수 있고, 60%는 납입한 주보험료 기준이며 특약은 따로 확인해야 한다고 설명하는 컨설턴트. 만기 생존 시 지급 예시(제조업 남녀 각 1명, 1종 재해사망보장형, 60% 환급형, 10년 만기 전기납, 안내장 4쪽 특약 포함)에서 두 사람의 월 보험료 68,336원, 10년간 납입한 보험료 8,200,320원, 만기 생존 시 지급금 4,509,807원. 삼성생명 상품안내장 3~4쪽 기준." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="한눈에 보는 상품특징"><img src="images/p-1.jpg" loading="lazy" alt="4페이지: 삼성 기업재해보장보험 한눈에 보는 상품특징. 사업주라면 꼭 필요한 보장, 만기환급금을 통한 기업 운영자금 확보, 비용 처리를 통한 법인세 절감, 보험계약 이후 편리한 관리. 2025년 산업재해 현황과 근로자 민사소송 현황." width="1323" height="1869"></figure>
+<figure class="slide" data-cap="기업의 산재리스크와 해결방법"><img src="images/p-2.jpg" alt="5페이지: 중대재해처벌법 시행으로 확대되는 기업 책임, 중대산업재해의 정의와 처벌 수준, 산업재해로 인한 민사소송 시 기업 부담 예시(필요자금 4.7억원, 준비자금 1.4억원, 부족자금 3.3억원)." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="상품의 6가지 장점"><img src="images/p-3.jpg" alt="6페이지: 기업전용 보장상품의 6가지 장점. 각종 재해사고 시 보험금 지급, 만기 시 기납입 주보험료의 60% 지급, 종업원 퇴직 시 피보험자 교체 가능, 납입보험료 손비인정, 종업원 복지까지 고려하는 기업 이미지 형성, 수익자 지정 가능." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="보험료 예시 · 가입 시 유의사항"><img src="images/p-4.jpg" alt="7페이지: 보험료 예시표, 예상 지급 보험금, 보험료 납입 비용 분석, 해약환급금 예시표, 가입시 반드시 알아두실 사항." width="1323" height="1869" loading="lazy"></figure>
+</div><button class="arrow prev" type="button" aria-label="이전 페이지" disabled></button><button class="arrow next" type="button" aria-label="다음 페이지"></button></div>
+<div class="vnav"><button class="arrow down" type="button" aria-label="아래 화면으로"></button></div>
+</main>
+</section>
+
+<section class="prod" aria-label="상품 2, 삼성 더행복종신보험" data-short="더행복종신보험">
+<header>
+<div class="top"><div class="tags"><span>종신보험</span><span>저해약환급금형</span></div><span class="pos">상품 2 / 3</span></div>
+<h2>삼성 더행복종신보험<small>(2601)(무배당, 저해약환급금형)</small></h2>
+<div class="now"><p class="cap">한눈에 보는 상품특징</p><span class="count">1 / 4</span></div>
+</header>
+<main>
+<div class="vnav"><button class="arrow up" type="button" aria-label="위 화면으로"></button></div>
+<div class="stage"><div class="track" tabindex="0" aria-label="더행복종신보험 안내장, 좌우로 넘겨 보세요">
+<figure class="slide on" data-cap="한눈에 보는 상품특징"><img src="images/b-1.jpg" alt="1페이지: 삼성 더행복종신보험 상품특징. 저해약환급금형으로 보험료는 더 낮게 완납 후 환급률은 더 높게, 사망보험금 체증형 구조에 증액서비스, 연금선지급 전환제도로 노후생활비 준비. 90세 시점 총 납입보험료 8,825만원 대비 사망시 172.4%, 해지시 160.5%, 연금선지급금 수령 후 사망시 153.9% 예시." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="체증형 사망보장 · 증액서비스"><img src="images/b-2.jpg" alt="2페이지: 가입 5년 이후부터 10년간 매년 가입금액의 10%씩 사망보험금이 체증되어 가입금액의 200%까지 증가하는 구조와, 납입완료 시점과 10년 시점에 더해지는 증액서비스 설명." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="환급률 · 연금선지급 전환제도"><img src="images/b-3.jpg" alt="3페이지: 납입기간 내 해약환급금은 적지만 완납 후 환급률이 높은 구조의 5년납·7년납 환급률 그래프와, 사망보험금 연금선지급 전환제도 이용조건 및 수령 예시." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="보험료 예시 · 가입 시 유의사항"><img src="images/b-4.jpg" alt="4페이지: 1형 5년납·2형 7년납 보험료 예시표, 사망보험금 및 해약환급금 예시표, 해약환급금 관련 유의사항과 가입시 반드시 알아두실 사항." width="1323" height="1869" loading="lazy"></figure>
+</div><button class="arrow prev" type="button" aria-label="이전 페이지" disabled></button><button class="arrow next" type="button" aria-label="다음 페이지"></button></div>
+<div class="vnav"><button class="arrow down" type="button" aria-label="아래 화면으로"></button></div>
+</main>
+</section>
+
+<section class="prod" aria-label="상품 3, 삼성 간편 골든종신보험" data-short="간편 골든종신보험">
+<header>
+<div class="top"><div class="tags"><span>종신보험</span><span>간편심사</span></div><span class="pos">상품 3 / 3</span></div>
+<h2>삼성 간편 골든종신보험<small>(2610)(무배당, 보증비용부과형)[저해약환급금형][1종]</small></h2>
+<div class="now"><p class="cap">한눈에 보는 상품특징</p><span class="count">1 / 4</span></div>
+</header>
+<main>
+<div class="vnav"><button class="arrow up" type="button" aria-label="위 화면으로"></button></div>
+<div class="stage"><div class="track" tabindex="0" aria-label="간편 골든종신보험 안내장, 좌우로 넘겨 보세요">
+<figure class="slide on" data-cap="한눈에 보는 상품특징"><img src="images/c-1.jpg" alt="1페이지: 삼성 간편 골든종신보험 상품특징. 낸 보험료만큼 사망보장이 체증되는 구조, 낸 만큼 꺼내 써도 보장은 처음 그대로, 2형 암보장형 선택 후 암 진단 시 사망보장 체증과 인출한도 150%. 간편심사 가입 가능 조건 안내." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="사망보장 체증 · 중도인출"><img src="images/c-2.jpg" alt="2페이지: 낸 보험료만큼 더해지는 사망보장 예시와, 낸 보험료 100%까지 중도인출해도 가입금액 사망보장이 유지되는 목적자금 활용 예시." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="2형(암보장형) 암 진단 시 보장"><img src="images/c-3.jpg" alt="3페이지: 2형(암보장형) 가입 후 암 진단 시 납입면제와 총 보험료의 150%까지 커지는 사망보장 및 중도인출 한도 예시." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="보험료 예시 · 가입 시 유의사항"><img src="images/c-4.jpg" alt="4페이지: 1형·2형 7년납·10년납 보험료 예시표, 사망보험금 및 해약환급금 예시표, 가입 시 알아두실 사항." width="1323" height="1869" loading="lazy"></figure>
+</div><button class="arrow prev" type="button" aria-label="이전 페이지" disabled></button><button class="arrow next" type="button" aria-label="다음 페이지"></button></div>
+<div class="vnav"><button class="arrow down" type="button" aria-label="아래 화면으로"></button></div>
+</main>
+</section>
+
+<section class="prod ending" aria-label="법인 CEO를 위한 컨설팅" data-short="법인 CEO 컨설팅">
+<header>
+<div class="top"><div class="tags"><span>법인 컨설팅</span><span>하는 일</span></div><span class="pos"></span></div>
+<h2>법인 CEO를 위한 컨설팅<small>부자회사, 부자CEO</small></h2>
+<div class="now"><p class="cap">기업의 현재를 진단하고 미래를 설계합니다</p><span class="count">1 / 1</span></div>
+</header>
+<main>
+<div class="vnav"><button class="arrow up" type="button" aria-label="위 화면으로"></button></div>
+<div class="stage"><div class="track single" tabindex="0" aria-label="법인 CEO를 위한 컨설팅 안내">
+<figure class="slide on" data-cap="기업의 현재를 진단하고 미래를 설계합니다"><img src="images/z-2.jpg" alt="법인 CEO를 위한 컨설팅. 대표님께 묻습니다: 회사의 지난 1년은 재무제표에 담겨 있습니다. 회사와 대표님의 다음 10년은 어떻게 준비하고 계십니까? 지금 무엇부터 준비할까요: 회사에 쌓인 이익의 효율적인 활용, 대표님의 합리적인 보상과 자산 형성, 예기치 못한 경영위험에 대한 대비, 안정적인 은퇴와 성공적인 가업승계. 컨설팅 분야: CEO와 임원(급여와 상여, 퇴직금, 유족위로금, 복리후생, CEO 리스크 관리), 주주의 고민거리(차명주식, 배당정책, 증자·감자, 자사주 이익소각, 비상장주식 가치평가), 가업승계 전략(가업상속 공제, 가업승계 증여 특례, 창업자금 증여 특례, 지배구조 개편), 기타 주요 솔루션(가지급금·가수금, 법인세·소득세 절세, 정관 정비, 최신 절세 트렌드, 산업재해 리스크). 삼성생명 대구법인지역단 대원법인지점 기업관리부." width="1323" height="1869" loading="lazy"></figure>
+</div><button class="arrow prev" type="button" aria-label="이전 페이지" disabled></button><button class="arrow next" type="button" aria-label="다음 페이지" disabled></button></div>
+<div class="vnav"><button class="arrow down" type="button" aria-label="아래 화면으로"></button></div>
+</main>
+</section>
+
+</div>
+
+<style>
+main{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:10px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+.track{--per:1;--gap:12px;--pad:6%;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;padding:10px var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+@media (hover:hover) and (pointer:fine){.track{cursor:grab}}
+.track.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.track.drag .slide{transition:none}
+.slide img{-webkit-user-drag:none}
+.slide{flex:0 0 88%;scroll-snap-align:start;margin:0;position:relative;opacity:.45;transform:scale(.96);transition:opacity .45s ease,transform .45s ease}
+@supports (container-type:size){
+.track{--sw:min(88cqw, calc((100cqh - 330px) * .708));--pad:calc((100cqw - var(--sw)) / 2)}
+.slide{flex-basis:var(--sw)}
+}
+@container (min-width:560px){
+.track{--per:2;--gap:14px;--sw:min(calc((100cqw - 40px - var(--gap)) / 2), calc((100cqh - 290px) * .708));--pad:calc((100cqw - 2 * var(--sw) - var(--gap)) / 2)}
+}@container (min-width:560px){.track.single{--per:1;--sw:min(88cqw, calc((100cqh - 330px) * .708));--pad:calc((100cqw - var(--sw)) / 2)}}
+.stage:has(.track.single) > .arrow{display:none}
+
+.slide.on{opacity:1;transform:none}
+.slide img{display:block;width:100%;height:auto;aspect-ratio:1323/1869;border-radius:10px;background:#fff;box-shadow:0 14px 34px rgba(43,29,22,.22)}
+.pg{display:block;width:100%;padding:0;border:0;border-radius:10px;background:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.pg:active img{transform:scale(.985)}
+.slide img{transition:transform .2s ease}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px 0}
+.arrow{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid var(--brown);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.arrow::before{content:"";width:10px;height:10px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:translateX(2px) rotate(45deg)}
+.arrow.next::before{transform:translateX(-2px) rotate(-135deg)}
+.arrow:disabled{opacity:0;pointer-events:none}
+.dots{display:flex;gap:2px}
+.dot{width:40px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center}
+.dot i{display:block;width:9px;height:9px;border-radius:999px;background:light-dark(#D9C3A5,#5A4434);transition:width .3s,background .3s}
+.dot[aria-current=true] i{width:26px;background:var(--gold)}
+.circ{width:54px;height:54px;flex:none;border:0;border-radius:50%;background:rgba(20,14,10,.5);color:#F3EADC;display:flex;align-items:center;justify-content:center;padding:0}
+.circ::before{content:"";width:13px;height:13px;border:solid currentColor;border-width:0 3px 3px 0}
+.circ.down::before{transform:translateY(-3px) rotate(45deg);animation:bobD 1.6s ease-in-out infinite}
+.circ.up::before{transform:translateY(3px) rotate(-135deg);animation:bobU 1.6s ease-in-out infinite}
+.circ:disabled{opacity:.25;cursor:default}
+.circ:disabled::before{animation:none}
+@keyframes bobD{50%{translate:0 4px}}@keyframes bobU{50%{translate:0 -4px}}@keyframes bobL{50%{translate:-4px 0}}@keyframes bobR{50%{translate:4px 0}}
+.vnav{display:flex;justify-content:center;margin:0}
+.stage{position:relative}
+.stage .arrow{position:absolute;top:50%;margin-top:-23px;box-shadow:0 4px 14px rgba(43,29,22,.18)}
+.stage .prev{left:10px}.stage .next{right:10px}
+.arrow.up::before{transform:translateY(2px) rotate(135deg)}
+.arrow.down::before{transform:translateY(-2px) rotate(-45deg)}
+</style>
+
+<style>
+.viewer{position:fixed;inset:0;z-index:20;background:#140E0A;display:none;flex-direction:column}
+.viewer.open{display:flex;animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.vbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;color:#F3EADC;font-size:15px}
+.close{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--gold);color:#2B1D16;font-weight:700}
+#vtitle,.vt{flex:1}
+.vbot{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.vcount{flex:none;font-size:14px;font-weight:700;color:#2B1D16;background:var(--gold2);border-radius:999px;padding:3px 12px}
+.vstage{flex:1;min-height:0;position:relative;display:flex}
+.vstage .arrow{position:absolute;top:50%;margin-top:-23px;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.vprev{left:12px}.vnext{right:12px}
+.vtrack{flex:1;min-height:0;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.vtrack::-webkit-scrollbar{display:none}
+.vpage{position:relative;flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;overscroll-behavior-y:contain}
+.vpage img{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;transform-origin:0 0;will-change:transform}
+.viewer{touch-action:pan-x pan-y}
+.vpage.zoomed{overflow:hidden;touch-action:none}
+.vtrack.locked{overflow-x:hidden;touch-action:none}
+@media (hover:hover) and (pointer:fine){.vtrack{cursor:grab}}
+.vtrack.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.vpage img{-webkit-user-drag:none;user-select:none}
+.vtip{margin:0;padding:8px 14px calc(12px + env(safe-area-inset-bottom,0px));text-align:center;font-size:13px;color:#C8B497}
+</style>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vtitle">
+<div class="vbar"><span id="vtitle">확대 보기</span><span class="vcount" id="vcount"></span><button class="close" id="close" type="button">닫기</button></div>
+<div class="vstage"><div class="vtrack" id="vtrack" tabindex="-1" aria-label="확대한 안내장, 좌우로 넘겨 보세요"></div><button class="arrow vprev" id="vprev" type="button" aria-label="이전 페이지"></button><button class="arrow vnext next" id="vnext" type="button" aria-label="다음 페이지"></button></div>
+<div class="vbar vbot"><span id="vtitle2" class="vt">확대 보기</span><span class="vcount" id="vcount2"></span><button class="close" id="close2" type="button">닫기</button></div>
+</div>
+
+<script>
+{
+  const feed = document.getElementById('feed');
+  const ending = feed.querySelector(':scope > .ending');
+  if (ending) feed.append(ending);
+  const secs = [...feed.querySelectorAll(':scope > section')];
+  {
+    const items = secs.filter(x => x.classList.contains('prod') && !x.classList.contains('ending'));
+    items.forEach((x, i) => { const p = x.querySelector('.pos'); if (p) p.textContent = `상품 ${i + 1} / ${items.length}`; });
+  }
+  const prods = secs.filter(s => s.querySelector('.track'));
+  const viewer = document.getElementById('viewer');
+  const vtrack = document.getElementById('vtrack');
+  const vtitle = document.getElementById('vtitle');
+  const vcount = document.getElementById('vcount');
+  const closeBtn = document.getElementById('close');
+  const apis = new Map();
+  let vProd = null, vCur = 0, vTick = false;
+
+  function vMark() {
+    if (Z.el && Z.el !== vtrack.children[Math.round(vtrack.scrollLeft / vtrack.clientWidth)]) zReset();
+    const n = vtrack.children.length;
+    const k = Math.max(0, Math.min(n - 1, Math.round(vtrack.scrollLeft / vtrack.clientWidth)));
+    vCur = k;
+    vtitle.textContent = `${vProd.dataset.short} ${k + 1}페이지`;
+    vcount.textContent = `${k + 1} / ${n}`;
+    document.getElementById('vprev').disabled = k === 0;
+    document.getElementById('vnext').disabled = k === n - 1;
+    document.getElementById('vtitle2').textContent = vtitle.textContent;
+    document.getElementById('vcount2').textContent = vcount.textContent;
+  }
+  function vGo(k) {
+    vtrack.scrollTo({ left: k * vtrack.clientWidth, behavior: 'smooth' });
+  }
+  function openView(prod, i) {
+    zReset();
+    vProd = prod;
+    vtrack.replaceChildren(...[...prod.querySelectorAll('.slide img')].map(src => {
+      const page = document.createElement('div');
+      page.className = 'vpage';
+      const img = document.createElement('img');
+      img.src = src.src;
+      img.alt = src.alt;
+      page.append(img);
+      return page;
+    }));
+    viewer.classList.add('open');
+    vtrack.scrollLeft = i * vtrack.clientWidth;
+    vMark();
+    closeBtn.focus();
+    if (!pushed) {
+      try { history.pushState({ zoom: 1 }, ''); pushed = true; } catch (e) { pushed = false; }
+    }
+  }
+  let pushed = false;
+  function hideView() {
+    if (!viewer.classList.contains('open')) return;
+    zReset();
+    viewer.classList.remove('open');
+    const api = apis.get(vProd);
+    if (api) api.go(vCur, false);
+    const btn = vProd && vProd.querySelectorAll('.pg')[vCur];
+    if (btn) btn.focus({ preventScroll: true });
+  }
+  function closeView() {
+    if (pushed) {
+      pushed = false;
+      history.back();
+      setTimeout(hideView, 350);
+    } else {
+      hideView();
+    }
+  }
+  window.addEventListener('popstate', () => {
+    pushed = false;
+    hideView();
+  });
+
+  // 확대 화면 안의 핀치 확대 · 이동
+  const Z = { s: 1, tx: 0, ty: 0, el: null, img: null };
+  let g = null;
+  function zApply() { Z.img.style.transform = `translate(${Z.tx}px, ${Z.ty}px) scale(${Z.s})`; }
+  function zBounds() {
+    const cw = Z.el.clientWidth, ch = Z.el.clientHeight;
+    const W = Z.img.offsetWidth * Z.s, H = Z.img.offsetHeight * Z.s;
+    const ox = Z.img.offsetLeft, oy = Z.img.offsetTop;
+    const x = W > cw ? [cw - W, 0] : [(cw - W) / 2, (cw - W) / 2];
+    const y = H > ch ? [ch - H, 0] : [(ch - H) / 2, (ch - H) / 2];
+    return { minX: x[0] - ox, maxX: x[1] - ox, minY: y[0] - oy, maxY: y[1] - oy };
+  }
+  function zClamp() {
+    const b = zBounds();
+    Z.tx = Math.min(b.maxX, Math.max(b.minX, Z.tx));
+    Z.ty = Math.min(b.maxY, Math.max(b.minY, Z.ty));
+  }
+  function zStart(page) {
+    if (Z.el) return;
+    Z.el = page;
+    Z.img = page.querySelector('img');
+    const st = page.scrollTop;
+    page.classList.add('zoomed');
+    page.scrollTop = 0;
+    Z.s = 1; Z.tx = 0; Z.ty = -st;
+    vtrack.classList.add('locked');
+    zApply();
+  }
+  function zReset() {
+    if (!Z.el) return;
+    const top = Math.max(0, -Z.ty / Z.s);
+    Z.img.style.transform = '';
+    Z.el.classList.remove('zoomed');
+    Z.el.scrollTop = top;
+    Z.el = null; Z.img = null; Z.s = 1; Z.tx = 0; Z.ty = 0;
+    vtrack.classList.remove('locked');
+  }
+  const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  function panFrom(t, fresh) {
+    const b = zBounds();
+    g = { type: 'pan', x0: t.clientX, y0: t.clientY, tx0: Z.tx, ty0: Z.ty,
+      atL: fresh && Z.tx >= b.maxX - 1, atR: fresh && Z.tx <= b.minX + 1, done: false };
+  }
+  vtrack.addEventListener('touchstart', e => {
+    const page = e.target.closest('.vpage');
+    if (!page) return;
+    if (e.touches.length === 2) {
+      if (e.cancelable) e.preventDefault();
+      zStart(page);
+      const [a, b] = e.touches, r = Z.el.getBoundingClientRect();
+      g = { type: 'pinch', d0: dist(a, b), s0: Z.s, tx0: Z.tx, ty0: Z.ty,
+        mx0: (a.clientX + b.clientX) / 2 - r.left, my0: (a.clientY + b.clientY) / 2 - r.top };
+    } else if (e.touches.length === 1 && Z.el && Z.s > 1) {
+      panFrom(e.touches[0], true);
+    }
+  }, { passive: false });
+  vtrack.addEventListener('touchmove', e => {
+    if (!g || !Z.el) return;
+    if (e.cancelable) e.preventDefault();
+    if (g.type === 'pinch' && e.touches.length >= 2) {
+      const [a, b] = e.touches, r = Z.el.getBoundingClientRect();
+      const s = Math.min(5, Math.max(1, g.s0 * dist(a, b) / g.d0));
+      const mx = (a.clientX + b.clientX) / 2 - r.left, my = (a.clientY + b.clientY) / 2 - r.top;
+      const ox = Z.img.offsetLeft, oy = Z.img.offsetTop;
+      const px = (g.mx0 - ox - g.tx0) / g.s0, py = (g.my0 - oy - g.ty0) / g.s0;
+      Z.s = s; Z.tx = mx - ox - px * s; Z.ty = my - oy - py * s;
+      zClamp(); zApply();
+    } else if (g.type === 'pan' && !g.done) {
+      const t = e.touches[0], dx = t.clientX - g.x0, dy = t.clientY - g.y0;
+      if (Math.abs(dx) > Math.abs(dy) * 1.2 && ((g.atL && dx > 60) || (g.atR && dx < -60))) {
+        const k = vCur + (dx > 0 ? -1 : 1);
+        g.done = true;
+        if (k >= 0 && k < vtrack.children.length) { zReset(); vGo(k); }
+        return;
+      }
+      Z.tx = g.tx0 + dx; Z.ty = g.ty0 + dy;
+      zClamp(); zApply();
+    }
+  }, { passive: false });
+  function touchEnd(e) {
+    if (!Z.el) { g = null; return; }
+    if (e.touches.length === 0) {
+      if (Z.s <= 1.03) zReset();
+      g = null;
+    } else if (e.touches.length === 1 && Z.s > 1) {
+      panFrom(e.touches[0], false);
+    }
+  }
+  vtrack.addEventListener('touchend', touchEnd);
+  vtrack.addEventListener('touchcancel', touchEnd);
+
+  // PC: 마우스로 끌어서 좌우 페이지 넘기기
+  let md = null;
+  vtrack.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || Z.el) return;
+    const page = e.target.closest('.vpage');
+    md = { x: e.clientX, y: e.clientY, left: vtrack.scrollLeft, top: page ? page.scrollTop : 0, page, axis: null, moved: false, id: e.pointerId };
+  });
+  vtrack.addEventListener('pointermove', e => {
+    if (!md || e.pointerId !== md.id) return;
+    const dx = e.clientX - md.x, dy = e.clientY - md.y;
+    if (!md.moved && Math.max(Math.abs(dx), Math.abs(dy)) > 6) {
+      md.moved = true;
+      md.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+      vtrack.classList.add('drag');
+      vtrack.setPointerCapture(md.id);
+    }
+    if (!md.moved) return;
+    e.preventDefault();
+    if (md.axis === 'x') vtrack.scrollLeft = md.left - dx;
+    else if (md.page) md.page.scrollTop = md.top - dy;
+  });
+  function mouseUp(e) {
+    if (!md || e.pointerId !== md.id) return;
+    const dx = e.clientX - md.x, moved = md.moved, axis = md.axis, start = Math.round(md.left / vtrack.clientWidth);
+    md = null;
+    if (!moved) return;
+    if (axis === 'y') { vtrack.classList.remove('drag'); return; }
+    const n = vtrack.children.length;
+    const k = dx < -60 ? start + 1 : dx > 60 ? start - 1 : start;
+    vGo(Math.max(0, Math.min(n - 1, k)));
+    let done = false;
+    const snapBack = () => {
+      if (done) return;
+      done = true;
+      vtrack.removeEventListener('scrollend', snapBack);
+      vtrack.classList.remove('drag');
+    };
+    vtrack.addEventListener('scrollend', snapBack);
+    setTimeout(snapBack, 800);
+  }
+  vtrack.addEventListener('pointerup', mouseUp);
+  vtrack.addEventListener('pointercancel', mouseUp);
+  vtrack.addEventListener('dragstart', e => e.preventDefault());
+  vtrack.addEventListener('scroll', () => {
+    if (vTick) return;
+    vTick = true;
+    requestAnimationFrame(() => { vTick = false; vMark(); });
+  }, { passive: true });
+  closeBtn.addEventListener('click', closeView);
+  document.getElementById('vprev').addEventListener('click', () => { zReset(); vGo(vCur - 1); });
+  document.getElementById('vnext').addEventListener('click', () => { zReset(); vGo(vCur + 1); });
+  document.getElementById('close2').addEventListener('click', closeView);
+  document.addEventListener('keydown', e => {
+    if (!viewer.classList.contains('open')) return;
+    if (e.key === 'Escape') closeView();
+    if (e.key === 'ArrowRight') vGo(vCur + 1);
+    if (e.key === 'ArrowLeft') vGo(vCur - 1);
+  });
+
+  prods.forEach(prod => {
+    const track = prod.querySelector('.track');
+    const slides = [...track.querySelectorAll('.slide')];
+    const dots = prod.querySelector('.dots');
+    const cap = prod.querySelector('.cap');
+    const count = prod.querySelector('.count');
+    const prev = prod.querySelector('.prev');
+    const next = prod.querySelector('.next');
+    const n = slides.length;
+    let cur = 0, per = 1, dotEls = [], ticking = false;
+
+    const step = () => (slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth) || 1;
+    const go = (i, smooth = true) => {
+      i = Math.max(0, Math.min(n - per, i));
+      track.scrollTo({ left: i * step(), behavior: smooth ? 'smooth' : 'auto' });
+    };
+    const mark = () => {
+      let i = Math.round(track.scrollLeft / step());
+      i = Math.max(0, Math.min(n - 1, i));
+      cur = i;
+      const last = Math.min(i + per, n);
+      slides.forEach((s, k) => s.classList.toggle('on', k >= i && k < last));
+      dotEls.forEach((d, k) => d.setAttribute('aria-current', String(k === Math.floor(i / per))));
+      cap.textContent = slides[i].dataset.cap;
+      count.textContent = last - i > 1 ? `${i + 1}–${last} / ${n}` : `${i + 1} / ${n}`;
+      prev.disabled = i === 0;
+      next.disabled = last >= n;
+    };
+    const layout = () => {
+      const p = parseInt(getComputedStyle(track).getPropertyValue('--per'), 10) || 1;
+      const keep = cur;
+      if (p !== per || !dotEls.length) {
+        per = p;
+        const groups = Math.ceil(n / per);
+        if (dots) dots.innerHTML = Array.from({ length: groups }, (_, g) => `<button class="dot" type="button" aria-label="${per > 1 ? `${g * per + 1}–${Math.min(g * per + per, n)}` : g + 1}페이지로 이동"><i></i></button>`).join('');
+        dotEls = dots ? [...dots.children] : [];
+        dotEls.forEach((d, g) => d.addEventListener('click', () => go(g * per)));
+      }
+      go(keep, false);
+      mark();
+    };
+
+    track.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; mark(); });
+    }, { passive: true });
+    const sizer = new ResizeObserver(layout);
+    sizer.observe(track);
+    apis.set(prod, { go });
+
+    // PC: 마우스로 끌어서 좌우로 넘기기
+    let pd = null, justDragged = false;
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      pd = { x: e.clientX, y: e.clientY, left: track.scrollLeft, moved: false, id: e.pointerId, hist: [[e.timeStamp, e.clientX]] };
+    });
+    track.addEventListener('pointermove', e => {
+      if (!pd || e.pointerId !== pd.id) return;
+      const dx = e.clientX - pd.x, dy = e.clientY - pd.y;
+      if (!pd.moved && Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx)) { pd = null; return; }
+      if (!pd.moved && Math.abs(dx) > 6) {
+        pd.moved = true;
+        track.classList.add('drag');
+        track.setPointerCapture(pd.id);
+      }
+      pd.hist.push([e.timeStamp, e.clientX]);
+      if (pd.hist.length > 6) pd.hist.shift();
+      if (pd.moved) { e.preventDefault(); track.scrollLeft = pd.left - dx; }
+    });
+    const pUp = e => {
+      if (!pd || e.pointerId !== pd.id) return;
+      const dx = e.clientX - pd.x, moved = pd.moved, start = Math.round(pd.left / step());
+      const h = pd.hist, a = h[0], z = h[h.length - 1];
+      const v = z[0] > a[0] && e.timeStamp - z[0] < 120 ? (z[1] - a[1]) / (z[0] - a[0]) : 0;
+      pd = null;
+      if (!moved) return;
+      justDragged = true;
+      setTimeout(() => { justDragged = false; }, 50);
+      let k = Math.round((track.scrollLeft - v * 300) / step());
+      if (k === start && Math.abs(dx) > 60) k = dx < 0 ? start + 1 : start - 1;
+      go(k);
+      let done = false;
+      const fin = () => {
+        if (done) return;
+        done = true;
+        track.removeEventListener('scrollend', fin);
+        track.classList.remove('drag');
+      };
+      track.addEventListener('scrollend', fin);
+      setTimeout(fin, 800);
+    };
+    track.addEventListener('pointerup', pUp);
+    track.addEventListener('pointercancel', pUp);
+    track.addEventListener('click', e => { if (justDragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+    track.addEventListener('dragstart', e => e.preventDefault());
+
+    prev.addEventListener('click', () => go(cur - 1));
+    next.addEventListener('click', () => go(cur + 1));
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    });
+    slides.forEach((s, i) => {
+      const img = s.querySelector('img');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pg';
+      img.replaceWith(btn);
+      btn.append(img);
+      btn.addEventListener('click', () => openView(prod, i));
+    });
+  });
+
+  // PC: 마우스로 위아래로 끌어서 다른 상품으로 넘기기
+  let fd = null, feedDragged = false;
+  feed.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('.arrow, .cv-bar')) return;
+    fd = { x: e.clientX, y: e.clientY, top: feed.scrollTop, axis: null, id: e.pointerId, hist: [[e.timeStamp, e.clientY]] };
+  });
+  feed.addEventListener('pointermove', e => {
+    if (!fd || e.pointerId !== fd.id) return;
+    const dx = e.clientX - fd.x, dy = e.clientY - fd.y;
+    if (!fd.axis && Math.max(Math.abs(dx), Math.abs(dy)) > 6) {
+      fd.axis = Math.abs(dy) > Math.abs(dx) ? 'y' : 'x';
+      if (fd.axis === 'y') { feed.classList.add('drag'); feed.setPointerCapture(fd.id); }
+    }
+    if (fd.axis !== 'y') return;
+    fd.hist.push([e.timeStamp, e.clientY]);
+    if (fd.hist.length > 6) fd.hist.shift();
+    e.preventDefault();
+    feed.scrollTop = fd.top - dy;
+  });
+  const fUp = e => {
+    if (!fd || e.pointerId !== fd.id) return;
+    const axis = fd.axis, dy = e.clientY - fd.y, h = fd.hist, a = h[0], z = h[h.length - 1];
+    const v = z[0] > a[0] && e.timeStamp - z[0] < 120 ? (z[1] - a[1]) / (z[0] - a[0]) : 0;
+    const H = feed.clientHeight, start = Math.round(fd.top / H);
+    fd = null;
+    if (axis !== 'y') return;
+    feedDragged = true;
+    setTimeout(() => { feedDragged = false; }, 50);
+    let k = Math.round((feed.scrollTop - v * 300) / H);
+    if (k === start && Math.abs(dy) > 60) k = dy < 0 ? start + 1 : start - 1;
+    k = Math.max(0, Math.min(secs.length - 1, k));
+    feed.scrollTo({ top: secs[k].offsetTop, behavior: 'smooth' });
+    let done = false;
+    const fin = () => {
+      if (done) return;
+      done = true;
+      feed.removeEventListener('scrollend', fin);
+      feed.classList.remove('drag');
+    };
+    feed.addEventListener('scrollend', fin);
+    setTimeout(fin, 900);
+  };
+  feed.addEventListener('pointerup', fUp);
+  feed.addEventListener('pointercancel', fUp);
+  feed.addEventListener('click', e => { if (feedDragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+  // 표지 영상: 화면 방향에 맞는 영상을 한 번 재생, 다시 보기 버튼, 돌아오면 처음부터 재생
+  {
+    const cover = feed.querySelector('.cover');
+    const vid = document.getElementById('cvVid');
+    let kind = '', visible = true;
+    const pick = () => {
+      const k = cover.clientWidth > cover.clientHeight ? 'h' : 'v';
+      if (k === kind) return false;
+      kind = k;
+      cover.classList.toggle('wide', k === 'h');
+      vid.poster = `images/cv-${k}.jpg`;
+      vid.src = `images/cv-${k}.mp4`;
+      return true;
+    };
+    // 배경음악: 재생할 때마다 다음 곡(06 → 07 → 08 → 다시 06), 영상과 같이 멈추고·옮기고·음소거
+    const bgm = document.getElementById('cvBgm');
+    const SONGS = ['audio/m1.mp3', 'audio/m2.mp3', 'audio/m3.mp3'];
+    let song = -1;
+    bgm.muted = true;
+    const nextSong = () => { song = (song + 1) % SONGS.length; bgm.src = SONGS[song]; };
+    const bgmSync = (force) => {
+      if (!bgm.src) return;
+      if (force || Math.abs(bgm.currentTime - vid.currentTime) > 0.25) { try { bgm.currentTime = vid.currentTime; } catch (e) {} }
+    };
+    const bgmPlay = () => { bgmSync(true); const p = bgm.play(); if (p && p.catch) p.catch(() => {}); };
+    vid.addEventListener('playing', bgmPlay);
+    vid.addEventListener('pause', () => bgm.pause());
+    vid.addEventListener('waiting', () => bgm.pause());
+    vid.addEventListener('ended', () => bgm.pause());
+    vid.addEventListener('seeked', () => { bgmSync(true); if (!vid.paused) bgmPlay(); });
+    const start = (advance = true) => {
+      if (advance || song < 0) nextSong();
+      try { bgm.currentTime = 0; } catch (e) {}
+      try { vid.currentTime = 0; } catch (e) {}
+      const p = vid.play();
+      if (p && p.catch) p.catch(() => {});
+    };
+    const mute = document.getElementById('cvMute');
+    mute.addEventListener('click', () => {
+      vid.muted = !vid.muted;
+      bgm.muted = vid.muted;
+      if (!vid.muted && !vid.paused) bgmPlay();
+      mute.setAttribute('aria-pressed', String(vid.muted));
+      mute.setAttribute('aria-label', vid.muted ? '소리 켜기' : '소리 끄기');
+    });
+    // 재생/멈춤/다시 재생 버튼
+    const play = document.getElementById('cvPlay');
+    const setState = () => {
+      const st = vid.ended ? 'replay' : vid.paused ? 'play' : 'pause';
+      play.dataset.s = st;
+      play.setAttribute('aria-label', st === 'replay' ? '영상 처음부터 다시 보기' : st === 'play' ? '재생' : '일시정지');
+    };
+    ['play', 'pause', 'ended', 'seeked', 'emptied'].forEach(t => vid.addEventListener(t, setState));
+    play.addEventListener('click', () => {
+      if (vid.ended) start();
+      else if (vid.paused) vid.play().catch(() => {});
+      else vid.pause();
+    });
+    // 마지막 장면 자막: 원래 영상의 글꼴·크기 그대로, 남성의 턱 아래와 재생바 사이에 맞춰 배치
+    const grad = document.getElementById('cvGrad'), sub = document.getElementById('cvSub');
+    const [lab, l1, l2] = sub.children, labTxt = lab.querySelector('span'), [dl, dr] = lab.querySelectorAll('i');
+    const SPEC = {
+      h: { w: 1920, h: 1080, chin: 700, lab: 29, ls: .21, dIn: 101, dOut: 149, dY: 17, fs: 63, k1: .013, k2: .0143, g1: 41, g2: 30,
+           stops: [[55,0],[57.5,.06],[60,.12],[62.5,.2],[65,.26],[67.5,.35],[70,.48],[72.5,.56],[75,.65],[77.5,.72],[80,.78],[82.5,.85],[85,.88],[100,.88]] },
+      v: { w: 720, h: 1280, chin: 825, lab: 21, ls: .30, dIn: 83, dOut: 121, dY: 12, fs: 45, k1: .0178, k2: .019, g1: 30, g2: 20,
+           stops: [[55,0],[57.5,.08],[60,.15],[62.5,.22],[65,.3],[67.5,.42],[70,.53],[72.5,.62],[75,.7],[77.5,.77],[80,.82],[82.5,.87],[85,.9],[100,.92]] }
+    };
+    const SUB_T = 26.5, FADE_A = 26.62, FADE_B = 26.92;
+    const layoutSub = () => {
+      const S = SPEC[kind]; if (!S) return;
+      const W = cover.clientWidth, H = cover.clientHeight;
+      const sc = Math.max(W / S.w, H / S.h), vw = S.w * sc, vh = S.h * sc, ox = (W - vw) / 2, oy = (H - vh) / 2;
+      Object.assign(grad.style, { left: ox + 'px', top: oy + 'px', width: vw + 'px', height: vh + 'px',
+        background: `linear-gradient(to bottom, ${S.stops.map(([p, a]) => `rgba(1,6,19,${a}) ${p}%`).join(',')})` });
+      const lab_h = S.lab * sc, l_h = S.fs * sc;
+      lab.style.fontSize = lab_h + 'px';
+      labTxt.style.letterSpacing = S.ls + 'em'; labTxt.style.marginRight = -S.ls + 'em';
+      [dl, dr].forEach((d, i) => Object.assign(d.style, { top: (S.dY * sc) + 'px', width: ((S.dOut - S.dIn) * sc) + 'px',
+        left: i ? `calc(50% + ${S.dIn * sc}px)` : `calc(50% - ${S.dOut * sc}px)`, height: Math.max(1, sc) + 'px' }));
+      l1.style.fontSize = l2.style.fontSize = l_h + 'px';
+      l1.style.webkitTextStroke = S.k1 + 'em #fff'; l2.style.webkitTextStroke = S.k2 + 'em #fff';
+      // 턱 아래 ~ 재생바 위 공간에 넣기. 글자 크기는 그대로, 줄 간격만 필요하면 줄임
+      const chinY = oy + S.chin * sc, barTop = bar.getBoundingClientRect().top - cover.getBoundingClientRect().top;
+      const mb = Math.max(10, 14 * sc), mt = 8;
+      const room = barTop - mb - (chinY + mt) - (lab_h + 2 * l_h);
+      let g1 = S.g1 * sc, g2 = S.g2 * sc;
+      if (room < g1 + g2) { const k = Math.max(0.35, room / (g1 + g2)); g1 *= k; g2 *= k; }
+      const y2 = barTop - mb - l_h, y1 = y2 - g2 - l_h, y0 = y1 - g1 - lab_h;
+      lab.style.top = y0 + 'px'; l1.style.top = y1 + 'px'; l2.style.top = y2 + 'px';
+    };
+    const subAt = t => {
+      grad.style.opacity = t >= SUB_T ? 1 : 0;
+      sub.style.opacity = Math.min(1, Math.max(0, (t - FADE_A) / (FADE_B - FADE_A)));
+    };
+    // 재생바: 진행 표시, 누르거나 끌어서 원하는 위치로 이동
+    const bar = document.getElementById('cvBar'), fill = document.getElementById('cvFill'), knob = document.getElementById('cvKnob');
+    let seeking = null, raf = 0;
+    const draw = t => {
+      const d = vid.duration || 30, r = Math.min(1, Math.max(0, t / d));
+      fill.style.width = knob.style.left = (r * 100) + '%';
+      subAt(t);
+      bar.setAttribute('aria-valuemax', String(Math.round(d)));
+      bar.setAttribute('aria-valuenow', String(Math.round(t)));
+      bar.setAttribute('aria-valuetext', Math.round(t) + '초');
+    };
+    const loop = () => { if (!seeking) { draw(vid.currentTime); if (!bgm.paused) bgmSync(false); } raf = vid.paused ? 0 : requestAnimationFrame(loop); };
+    vid.addEventListener('play', () => { if (!raf) raf = requestAnimationFrame(loop); });
+    ['timeupdate', 'seeked', 'loadedmetadata', 'ended', 'emptied'].forEach(t => vid.addEventListener(t, () => { if (!seeking) draw(vid.currentTime); }));
+    const at = e => {
+      const r = bar.querySelector('.cv-rail').getBoundingClientRect();
+      return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (vid.duration || 0);
+    };
+    bar.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      e.stopPropagation(); e.preventDefault();
+      bar.setPointerCapture(e.pointerId);
+      seeking = { id: e.pointerId, resume: !vid.paused || vid.ended };
+      vid.pause();
+      const t = at(e); draw(t); vid.currentTime = t;
+    });
+    bar.addEventListener('pointermove', e => {
+      if (!seeking || e.pointerId !== seeking.id) return;
+      e.stopPropagation();
+      const t = at(e); draw(t); vid.currentTime = t;
+    });
+    const endSeek = e => {
+      if (!seeking || e.pointerId !== seeking.id) return;
+      const resume = seeking.resume; seeking = null;
+      if (resume && vid.currentTime < (vid.duration || 0) - 0.05) vid.play().catch(() => {});
+      setState();
+    };
+    bar.addEventListener('pointerup', endSeek);
+    bar.addEventListener('pointercancel', endSeek);
+    bar.addEventListener('click', e => e.stopPropagation());
+    bar.addEventListener('keydown', e => {
+      const k = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
+      if (k === undefined) return;
+      e.preventDefault(); e.stopPropagation();
+      vid.currentTime = Math.min(vid.duration || 0, Math.max(0, vid.currentTime + k));
+    });
+    pick();
+    start();
+    const ro = new ResizeObserver(() => { if (pick() && visible) start(false); layoutSub(); });
+    ro.observe(cover);
+    const io = new IntersectionObserver(es => {
+      for (const e of es) {
+        const now = e.intersectionRatio >= 0.6;
+        if (now && !visible) start();
+        if (!now && visible) vid.pause();
+        visible = now;
+      }
+    }, { root: feed, threshold: [0, 0.6] });
+    io.observe(cover);
+  }
+
+
+  secs.forEach((sec, i) => {
+    sec.querySelectorAll('.vnav .up, .vnav .down').forEach(b => {
+      const j = b.classList.contains('up') ? i - 1 : i + 1;
+      if (j < 0 || j >= secs.length) { b.style.visibility = 'hidden'; b.tabIndex = -1; return; }
+      b.addEventListener('click', () => feed.scrollTo({ top: secs[j].offsetTop, behavior: 'smooth' }));
+    });
+  });
+}
+</script>
+</body>
+</html>
