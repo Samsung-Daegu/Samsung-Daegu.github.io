@@ -716,6 +716,39 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 
   // PC: 마우스로 끌어서 좌우 페이지 넘기기
   let md = null;
+  // PC: 확대된(가로 안내장 높이 맞춤 포함) 화면은 마우스로 끌어서 좌우·위아래로 움직이고, 끝에서 더 끌면 다음 장
+  let mz = null;
+  vtrack.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !Z.el || Z.s <= 1) return;
+    const b = zBounds();
+    mz = { x: e.clientX, y: e.clientY, tx0: Z.tx, ty0: Z.ty, atL: Z.tx >= b.maxX - 1, atR: Z.tx <= b.minX + 1, moved: false, id: e.pointerId };
+  });
+  vtrack.addEventListener('pointermove', e => {
+    if (!mz || e.pointerId !== mz.id) return;
+    const dx = e.clientX - mz.x, dy = e.clientY - mz.y;
+    if (!mz.moved && Math.max(Math.abs(dx), Math.abs(dy)) > 4) {
+      mz.moved = true;
+      vtrack.classList.add('drag');
+      vtrack.setPointerCapture(mz.id);
+    }
+    if (!mz.moved) return;
+    e.preventDefault();
+    Z.tx = mz.tx0 + dx; Z.ty = mz.ty0 + dy;
+    zClamp(); zApply();
+  });
+  const mzUp = e => {
+    if (!mz || e.pointerId !== mz.id) return;
+    const dx = e.clientX - mz.x, dy = e.clientY - mz.y, m = mz;
+    mz = null;
+    vtrack.classList.remove('drag');
+    if (!m.moved || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    if ((m.atL && dx > 60) || (m.atR && dx < -60)) {
+      const k = vCur + (dx > 0 ? -1 : 1);
+      if (k >= 0 && k < vtrack.children.length) { zReset(); vGo(k); }
+    }
+  };
+  vtrack.addEventListener('pointerup', mzUp);
+  vtrack.addEventListener('pointercancel', mzUp);
   vtrack.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.button !== 0 || Z.el) return;
     const page = e.target.closest('.vpage');
