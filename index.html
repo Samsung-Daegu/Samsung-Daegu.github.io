@@ -462,7 +462,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padd
 }@container (min-width:560px){.track.single{--per:1;--sw:min(88cqw, calc((100cqh - 330px) * .708));--pad:calc((100cqw - var(--sw)) / 2)}}
 .stage:has(.track.single) > .arrow{display:none}
 .track.land .slide img{aspect-ratio:1869/1323}
-@supports (container-type:size){.track.land{--per:1;--sw:min(90cqw, calc((100cqh - 330px) * 1.413));--pad:calc((100cqw - var(--sw)) / 2)}}
+@supports (container-type:size){.track.land{--per:1;--sw:calc((100cqh - 330px) * 1.413);--pad:max(5cqw, calc((100cqw - var(--sw)) / 2))}}
 @container (min-width:560px){.track.land{--per:1;--sw:min(calc(100cqw - 140px), calc((100cqh - 290px) * 1.413));--pad:calc((100cqw - var(--sw)) / 2)}}
 
 .slide.on{opacity:1;transform:none}
@@ -795,8 +795,15 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
       i = Math.max(0, Math.min(n - per, i));
       track.scrollTo({ left: i * step(), behavior: smooth ? 'smooth' : 'auto' });
     };
+    const land = track.classList.contains('land');
     const mark = () => {
       let i = Math.round(track.scrollLeft / step());
+      if (land) {
+        // 가로 안내장은 화면보다 넓을 수 있어서, 화면 가운데에 걸친 장을 지금 장으로 봄
+        const tr = track.getBoundingClientRect(), cx = tr.left + tr.width / 2;
+        const k = slides.findIndex(s => s.getBoundingClientRect().right > cx - 8);
+        i = k < 0 ? n - 1 : k;
+      }
       i = Math.max(0, Math.min(n - 1, i));
       cur = i;
       const last = Math.min(i + per, n);
