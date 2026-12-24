@@ -509,6 +509,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .vtrack::-webkit-scrollbar{display:none}
 .vpage{position:relative;flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;overscroll-behavior-y:contain}
 .vpage img{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;transform-origin:0 0;will-change:transform}
+.vpage[data-land]{overflow:hidden}
 .vpage[data-land] img{width:auto;max-width:min(100%,900px);max-height:100%}
 .viewer{touch-action:pan-x pan-y}
 .vpage.zoomed{overflow:hidden;touch-action:none}
@@ -578,6 +579,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
     viewer.classList.add('open');
     vtrack.scrollLeft = i * vtrack.clientWidth;
     vMark();
+    [...vtrack.children].forEach(pg => preFit(pg, 'L'));
     zFit(vtrack.children[vCur]);
     vtrack.focus({ preventScroll: true });
     if (!pushed) {
@@ -653,11 +655,42 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
       img.addEventListener('load', () => { if (vtrack.children[vCur] === page) zFit(page); }, { once: true });
       return;
     }
-    const s = page.clientHeight / img.offsetHeight;
-    if (s <= 1.03) return;
+    const f = fitOf(page);
+    if (!f) return;
     zStart(page);
-    Z.s = s; Z.tx = 1e9; Z.ty = 0;
-    zClamp(); zApply();
+    Z.s = f.s; Z.tx = f.tx; Z.ty = f.ty;
+    zApply();
+  }
+  // 높이 맞춤 배율과 위치(side: 'L' 왼쪽 끝부터, 'R' 오른쪽 끝부터)
+  function fitOf(page, side = page.dataset.side || 'L') {
+    const img = page.querySelector('img');
+    if (!page.dataset.land || !img.offsetHeight) return null;
+    const s = page.clientHeight / img.offsetHeight;
+    if (s <= 1.03) return null;
+    const cw = page.clientWidth, ch = page.clientHeight;
+    const W = img.offsetWidth * s, H = img.offsetHeight * s;
+    const ox = img.offsetLeft, oy = img.offsetTop;
+    const x = W > cw ? (side === 'R' ? cw - W : 0) : (cw - W) / 2;
+    return { s, tx: x - ox, ty: (ch - H) / 2 - oy };
+  }
+  // 넘어가기 전·후에도 확대된 모습 그대로 보이게 미리 같은 배율로 그려 둠
+  function preFit(page, side) {
+    if (!page || !page.dataset.land || page === Z.el) return;
+    page.dataset.side = side;
+    const img = page.querySelector('img');
+    const f = fitOf(page, side);
+    if (f) img.style.transform = `translate(${f.tx}px, ${f.ty}px) scale(${f.s})`;
+    else if (!img.complete) img.addEventListener('load', () => preFit(page, page.dataset.side || side), { once: true });
+  }
+  function turn(k) {
+    const n = vtrack.children.length;
+    if (k < 0 || k >= n || k === vCur) return;
+    const from = vtrack.children[vCur];
+    const keep = Z.el === from ? Z.img.style.transform : '';
+    zReset();
+    if (keep && from.dataset.land) from.querySelector('img').style.transform = keep;
+    preFit(vtrack.children[k], k < vCur ? 'R' : 'L');
+    vGo(k);
   }
   let fitT = 0;
   const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
@@ -695,7 +728,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
       if (Math.abs(dx) > Math.abs(dy) * 1.2 && ((g.atL && dx > 60) || (g.atR && dx < -60))) {
         const k = vCur + (dx > 0 ? -1 : 1);
         g.done = true;
-        if (k >= 0 && k < vtrack.children.length) { zReset(); vGo(k); }
+        if (k >= 0 && k < vtrack.children.length) turn(k);
         return;
       }
       Z.tx = g.tx0 + dx; Z.ty = g.ty0 + dy;
@@ -744,7 +777,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
     if (!m.moved || Math.abs(dx) < Math.abs(dy) * 1.2) return;
     if ((m.atL && dx > 60) || (m.atR && dx < -60)) {
       const k = vCur + (dx > 0 ? -1 : 1);
-      if (k >= 0 && k < vtrack.children.length) { zReset(); vGo(k); }
+      if (k >= 0 && k < vtrack.children.length) turn(k);
     }
   };
   vtrack.addEventListener('pointerup', mzUp);
@@ -823,13 +856,13 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
     clearTimeout(fitT);
     fitT = setTimeout(() => { if (!Z.el) zFit(vtrack.children[vCur]); }, 160);
   }, { passive: true });
-  document.getElementById('vprev').addEventListener('click', () => { zReset(); vGo(vCur - 1); });
-  document.getElementById('vnext').addEventListener('click', () => { zReset(); vGo(vCur + 1); });
+  document.getElementById('vprev').addEventListener('click', () => turn(vCur - 1));
+  document.getElementById('vnext').addEventListener('click', () => turn(vCur + 1));
   document.addEventListener('keydown', e => {
     if (!viewer.classList.contains('open')) return;
     if (e.key === 'Escape') closeView();
-    if (e.key === 'ArrowRight') vGo(vCur + 1);
-    if (e.key === 'ArrowLeft') vGo(vCur - 1);
+    if (e.key === 'ArrowRight') turn(vCur + 1);
+    if (e.key === 'ArrowLeft') turn(vCur - 1);
   });
 
   prods.forEach(prod => {
