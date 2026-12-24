@@ -30,7 +30,23 @@ header{flex:none;background:var(--brown);color:#fff;padding:calc(12px + env(safe
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#F3EADC}
-.pos{flex:none;font-size:13px;color:#D9C3A5}
+.tocb{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 13px 0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:600;-webkit-tap-highlight-color:transparent}
+.tocb svg{width:15px;height:15px}
+@media (hover:hover){.tocb:hover{background:rgba(255,255,255,.24)}}
+.toc{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,12,8,.55)}
+.toc.open{display:flex}
+.toc-box{width:min(340px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--card);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden}
+.toc-box h3{flex:none;margin:0;padding:15px 20px;background:var(--brown);color:#fff;font-size:17px;font-weight:700}
+.toc ol{list-style:none;margin:0;padding:8px;overflow-y:auto;overscroll-behavior:contain}
+.toc li button{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;border-radius:12px;background:none;color:var(--ink);font-size:16px;text-align:left;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.toc li button:hover{background:rgba(216,191,127,.16)}}
+.toc li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--line);color:var(--sub)}
+.toc li.sub button{padding:8px 12px 8px 50px;font-size:15px}
+.toc li.sub i{flex:none;width:16px;font-style:normal;font-weight:700;color:var(--gold)}
+.toc li.cat{margin-top:4px}
+.toc li.on button{background:rgba(216,191,127,.28);font-weight:700}
+.toc li.on b{background:var(--gold);color:#fff}
+.toc li.on button::after{content:'지금 보는 중';margin-left:auto;padding-left:8px;font-size:12px;font-weight:600;color:var(--gold);white-space:nowrap}
 h2{margin:0;font-size:21px;line-height:1.3;font-weight:700;color:#fff}
 h2 small{display:block;margin-top:2px;font-size:13px;font-weight:500;line-height:1.4;color:#D9C3A5}
 .now{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -95,58 +111,58 @@ h2 small{display:block;margin-top:2px;font-size:13px;font-weight:500;line-height
 </div>
 </section>
 
-<section class="prod" aria-label="상품 1, 삼성 기업재해보장보험" data-short="기업재해보장보험">
+<section class="prod" aria-label="단체보험, 삼성 기업재해보장보험" data-short="기업재해보장보험" data-cat="단체보험">
 <header>
-<div class="top"><div class="tags"><span>기업보험</span><span>재해보험</span></div><span class="pos">상품 1 / 3</span></div>
+<div class="top"><div class="tags"><span>기업보험</span><span>재해보험</span></div><button class="tocb" type="button" aria-haspopup="dialog" aria-label="목록 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>목록</button></div>
 <h2>삼성 기업재해보장보험<small>(2607)(무배당)</small></h2>
 <div class="now"><p class="cap">만화 · 산재보험이면 충분할까?</p><span class="count">1 / 7</span></div>
 </header>
 <main>
 <div class="vnav"><button class="arrow up" type="button" aria-label="위 화면으로"></button></div>
 <div class="stage"><div class="track" tabindex="0" aria-label="기업재해보장보험 안내장, 좌우로 넘겨 보세요">
-<figure class="slide on" data-cap="만화 · 산재보험이면 충분할까?"><img src="images/003_001.jpg" alt="1페이지, 만화 '딱 한 뼘 차이! 산재보험이면 충분할까?': 창고에서 떨어진 상자를 아슬아슬하게 피한 직원과, 산재보험만으로 충분한지 묻는 대표에게 회사 과실이 있으면 회사가 더 배상해야 할 수 있다고 설명하는 컨설턴트. 사망 사고를 가정한 예시(30세 남성, 월 급여 300만 원, 정년 60세, 가동연한 65세, 본인 과실 20%)에서 민사상 손해배상액 4억 6,611만 원, 산재보험 급여 1억 4,208만 원, 두 금액의 차이 3억 2,403만 원. 삼성생명 상품안내장 2쪽 기준." width="1323" height="1869"></figure>
-<figure class="slide" data-cap="만화 · 배상금만큼 보험금이 나올까?"><img src="images/003_002.jpg" alt="2페이지, 만화 '배상금만큼 보험금이 나올까?': 보험이 배상금을 전부 대신 내주는지 묻는 대표에게, 약관에 정한 조건에 따라 약정한 보험금을 지급하며 해당 특약에 가입하면 재해로 인한 골절이나 수술도 보장받을 수 있고, 수익자가 회사라면 보험금은 회사가 직접 받는다고 설명하는 컨설턴트. 재해사망 보장 예시(제조업, 위험 3등급, 상해위험 중, 1종 60% 환급형, 10년 만기 전기납, 안내장 4쪽 특약 포함)에서 산재 중 재해사망 1억 9천만 원, 산재 이외의 재해사망 1억 4천만 원. 사망보험금 수익자는 업무상 사망과 업무 외 사망을 구분해 정함. 삼성생명 상품안내장 3~4쪽 기준." width="1323" height="1869" loading="lazy"></figure>
-<figure class="slide" data-cap="만화 · 직원이 퇴사하면? 만기가 오면?"><img src="images/003_003.jpg" alt="3페이지, 만화 '직원이 퇴사하면? 만기가 오면?': 피보험자를 바꾸면 만기까지 계약을 유지할 수 있고, 60%는 납입한 주보험료 기준이며 특약은 따로 확인해야 한다고 설명하는 컨설턴트. 만기 생존 시 지급 예시(제조업 남녀 각 1명, 1종 재해사망보장형, 60% 환급형, 10년 만기 전기납, 안내장 4쪽 특약 포함)에서 두 사람의 월 보험료 68,336원, 10년간 납입한 보험료 8,200,320원, 만기 생존 시 지급금 4,509,807원. 삼성생명 상품안내장 3~4쪽 기준." width="1323" height="1869" loading="lazy"></figure>
-<figure class="slide" data-cap="한눈에 보는 상품특징"><img src="images/003_004.jpg" loading="lazy" alt="4페이지: 삼성 기업재해보장보험 한눈에 보는 상품특징. 사업주라면 꼭 필요한 보장, 만기환급금을 통한 기업 운영자금 확보, 비용 처리를 통한 법인세 절감, 보험계약 이후 편리한 관리. 2025년 산업재해 현황과 근로자 민사소송 현황." width="1323" height="1869"></figure>
-<figure class="slide" data-cap="기업의 산재리스크와 해결방법"><img src="images/003_005.jpg" alt="5페이지: 중대재해처벌법 시행으로 확대되는 기업 책임, 중대산업재해의 정의와 처벌 수준, 산업재해로 인한 민사소송 시 기업 부담 예시(필요자금 4.7억원, 준비자금 1.4억원, 부족자금 3.3억원)." width="1323" height="1869" loading="lazy"></figure>
-<figure class="slide" data-cap="상품의 6가지 장점"><img src="images/003_006.jpg" alt="6페이지: 기업전용 보장상품의 6가지 장점. 각종 재해사고 시 보험금 지급, 만기 시 기납입 주보험료의 60% 지급, 종업원 퇴직 시 피보험자 교체 가능, 납입보험료 손비인정, 종업원 복지까지 고려하는 기업 이미지 형성, 수익자 지정 가능." width="1323" height="1869" loading="lazy"></figure>
-<figure class="slide" data-cap="보험료 예시 · 가입 시 유의사항"><img src="images/003_007.jpg" alt="7페이지: 보험료 예시표, 예상 지급 보험금, 보험료 납입 비용 분석, 해약환급금 예시표, 가입시 반드시 알아두실 사항." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide on" data-cap="만화 · 산재보험이면 충분할까?"><img src="images/003_a_001.jpg" alt="1페이지, 만화 '딱 한 뼘 차이! 산재보험이면 충분할까?': 창고에서 떨어진 상자를 아슬아슬하게 피한 직원과, 산재보험만으로 충분한지 묻는 대표에게 회사 과실이 있으면 회사가 더 배상해야 할 수 있다고 설명하는 컨설턴트. 사망 사고를 가정한 예시(30세 남성, 월 급여 300만 원, 정년 60세, 가동연한 65세, 본인 과실 20%)에서 민사상 손해배상액 4억 6,611만 원, 산재보험 급여 1억 4,208만 원, 두 금액의 차이 3억 2,403만 원. 삼성생명 상품안내장 2쪽 기준." width="1323" height="1869"></figure>
+<figure class="slide" data-cap="만화 · 배상금만큼 보험금이 나올까?"><img src="images/003_a_002.jpg" alt="2페이지, 만화 '배상금만큼 보험금이 나올까?': 보험이 배상금을 전부 대신 내주는지 묻는 대표에게, 약관에 정한 조건에 따라 약정한 보험금을 지급하며 해당 특약에 가입하면 재해로 인한 골절이나 수술도 보장받을 수 있고, 수익자가 회사라면 보험금은 회사가 직접 받는다고 설명하는 컨설턴트. 재해사망 보장 예시(제조업, 위험 3등급, 상해위험 중, 1종 60% 환급형, 10년 만기 전기납, 안내장 4쪽 특약 포함)에서 산재 중 재해사망 1억 9천만 원, 산재 이외의 재해사망 1억 4천만 원. 사망보험금 수익자는 업무상 사망과 업무 외 사망을 구분해 정함. 삼성생명 상품안내장 3~4쪽 기준." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="만화 · 직원이 퇴사하면? 만기가 오면?"><img src="images/003_a_003.jpg" alt="3페이지, 만화 '직원이 퇴사하면? 만기가 오면?': 피보험자를 바꾸면 만기까지 계약을 유지할 수 있고, 60%는 납입한 주보험료 기준이며 특약은 따로 확인해야 한다고 설명하는 컨설턴트. 만기 생존 시 지급 예시(제조업 남녀 각 1명, 1종 재해사망보장형, 60% 환급형, 10년 만기 전기납, 안내장 4쪽 특약 포함)에서 두 사람의 월 보험료 68,336원, 10년간 납입한 보험료 8,200,320원, 만기 생존 시 지급금 4,509,807원. 삼성생명 상품안내장 3~4쪽 기준." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="한눈에 보는 상품특징"><img src="images/003_a_004.jpg" loading="lazy" alt="4페이지: 삼성 기업재해보장보험 한눈에 보는 상품특징. 사업주라면 꼭 필요한 보장, 만기환급금을 통한 기업 운영자금 확보, 비용 처리를 통한 법인세 절감, 보험계약 이후 편리한 관리. 2025년 산업재해 현황과 근로자 민사소송 현황." width="1323" height="1869"></figure>
+<figure class="slide" data-cap="기업의 산재리스크와 해결방법"><img src="images/003_a_005.jpg" alt="5페이지: 중대재해처벌법 시행으로 확대되는 기업 책임, 중대산업재해의 정의와 처벌 수준, 산업재해로 인한 민사소송 시 기업 부담 예시(필요자금 4.7억원, 준비자금 1.4억원, 부족자금 3.3억원)." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="상품의 6가지 장점"><img src="images/003_a_006.jpg" alt="6페이지: 기업전용 보장상품의 6가지 장점. 각종 재해사고 시 보험금 지급, 만기 시 기납입 주보험료의 60% 지급, 종업원 퇴직 시 피보험자 교체 가능, 납입보험료 손비인정, 종업원 복지까지 고려하는 기업 이미지 형성, 수익자 지정 가능." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="보험료 예시 · 가입 시 유의사항"><img src="images/003_a_007.jpg" alt="7페이지: 보험료 예시표, 예상 지급 보험금, 보험료 납입 비용 분석, 해약환급금 예시표, 가입시 반드시 알아두실 사항." width="1323" height="1869" loading="lazy"></figure>
 </div><button class="arrow prev" type="button" aria-label="이전 페이지" disabled></button><button class="arrow next" type="button" aria-label="다음 페이지"></button></div>
 <div class="vnav"><button class="arrow down" type="button" aria-label="아래 화면으로"></button></div>
 </main>
 </section>
 
-<section class="prod" aria-label="상품 2, 삼성 더행복종신보험" data-short="더행복종신보험">
+<section class="prod" aria-label="종신보험, 삼성 더행복종신보험" data-short="더행복종신보험" data-cat="종신보험">
 <header>
-<div class="top"><div class="tags"><span>종신보험</span><span>저해약환급금형</span></div><span class="pos">상품 2 / 3</span></div>
+<div class="top"><div class="tags"><span>종신보험</span><span>저해약환급금형</span></div><button class="tocb" type="button" aria-haspopup="dialog" aria-label="목록 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>목록</button></div>
 <h2>삼성 더행복종신보험<small>(2601)(무배당, 저해약환급금형)</small></h2>
 <div class="now"><p class="cap">한눈에 보는 상품특징</p><span class="count">1 / 4</span></div>
 </header>
 <main>
 <div class="vnav"><button class="arrow up" type="button" aria-label="위 화면으로"></button></div>
 <div class="stage"><div class="track" tabindex="0" aria-label="더행복종신보험 안내장, 좌우로 넘겨 보세요">
-<figure class="slide on" data-cap="한눈에 보는 상품특징"><img src="images/004_001.jpg" alt="1페이지: 삼성 더행복종신보험 상품특징. 저해약환급금형으로 보험료는 더 낮게 완납 후 환급률은 더 높게, 사망보험금 체증형 구조에 증액서비스, 연금선지급 전환제도로 노후생활비 준비. 90세 시점 총 납입보험료 8,825만원 대비 사망시 172.4%, 해지시 160.5%, 연금선지급금 수령 후 사망시 153.9% 예시." width="1323" height="1869" loading="lazy"></figure>
-<figure class="slide" data-cap="체증형 사망보장 · 증액서비스"><img src="images/004_002.jpg" alt="2페이지: 가입 5년 이후부터 10년간 매년 가입금액의 10%씩 사망보험금이 체증되어 가입금액의 200%까지 증가하는 구조와, 납입완료 시점과 10년 시점에 더해지는 증액서비스 설명." width="1323" height="1869" loading="lazy"></figure>
-<figure class="slide" data-cap="환급률 · 연금선지급 전환제도"><img src="images/004_003.jpg" alt="3페이지: 납입기간 내 해약환급금은 적지만 완납 후 환급률이 높은 구조의 5년납·7년납 환급률 그래프와, 사망보험금 연금선지급 전환제도 이용조건 및 수령 예시." width="1323" height="1869" loading="lazy"></figure>
-<figure class="slide" data-cap="보험료 예시 · 가입 시 유의사항"><img src="images/004_004.jpg" alt="4페이지: 1형 5년납·2형 7년납 보험료 예시표, 사망보험금 및 해약환급금 예시표, 해약환급금 관련 유의사항과 가입시 반드시 알아두실 사항." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide on" data-cap="한눈에 보는 상품특징"><img src="images/004_a_001.jpg" alt="1페이지: 삼성 더행복종신보험 상품특징. 저해약환급금형으로 보험료는 더 낮게 완납 후 환급률은 더 높게, 사망보험금 체증형 구조에 증액서비스, 연금선지급 전환제도로 노후생활비 준비. 90세 시점 총 납입보험료 8,825만원 대비 사망시 172.4%, 해지시 160.5%, 연금선지급금 수령 후 사망시 153.9% 예시." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="체증형 사망보장 · 증액서비스"><img src="images/004_a_002.jpg" alt="2페이지: 가입 5년 이후부터 10년간 매년 가입금액의 10%씩 사망보험금이 체증되어 가입금액의 200%까지 증가하는 구조와, 납입완료 시점과 10년 시점에 더해지는 증액서비스 설명." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="환급률 · 연금선지급 전환제도"><img src="images/004_a_003.jpg" alt="3페이지: 납입기간 내 해약환급금은 적지만 완납 후 환급률이 높은 구조의 5년납·7년납 환급률 그래프와, 사망보험금 연금선지급 전환제도 이용조건 및 수령 예시." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="보험료 예시 · 가입 시 유의사항"><img src="images/004_a_004.jpg" alt="4페이지: 1형 5년납·2형 7년납 보험료 예시표, 사망보험금 및 해약환급금 예시표, 해약환급금 관련 유의사항과 가입시 반드시 알아두실 사항." width="1323" height="1869" loading="lazy"></figure>
 </div><button class="arrow prev" type="button" aria-label="이전 페이지" disabled></button><button class="arrow next" type="button" aria-label="다음 페이지"></button></div>
 <div class="vnav"><button class="arrow down" type="button" aria-label="아래 화면으로"></button></div>
 </main>
 </section>
 
-<section class="prod" aria-label="상품 3, 삼성 간편 골든종신보험" data-short="간편 골든종신보험">
+<section class="prod" aria-label="종신보험, 삼성 간편 골든종신보험" data-short="간편 골든종신보험" data-cat="종신보험">
 <header>
-<div class="top"><div class="tags"><span>종신보험</span><span>간편심사</span></div><span class="pos">상품 3 / 3</span></div>
+<div class="top"><div class="tags"><span>종신보험</span><span>간편심사</span></div><button class="tocb" type="button" aria-haspopup="dialog" aria-label="목록 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>목록</button></div>
 <h2>삼성 간편 골든종신보험<small>(2610)(무배당, 보증비용부과형)[저해약환급금형][1종]</small></h2>
 <div class="now"><p class="cap">한눈에 보는 상품특징</p><span class="count">1 / 4</span></div>
 </header>
 <main>
 <div class="vnav"><button class="arrow up" type="button" aria-label="위 화면으로"></button></div>
 <div class="stage"><div class="track" tabindex="0" aria-label="간편 골든종신보험 안내장, 좌우로 넘겨 보세요">
-<figure class="slide on" data-cap="한눈에 보는 상품특징"><img src="images/005_001.jpg" alt="1페이지: 삼성 간편 골든종신보험 상품특징. 낸 보험료만큼 사망보장이 체증되는 구조, 낸 만큼 꺼내 써도 보장은 처음 그대로, 2형 암보장형 선택 후 암 진단 시 사망보장 체증과 인출한도 150%. 간편심사 가입 가능 조건 안내." width="1323" height="1869" loading="lazy"></figure>
-<figure class="slide" data-cap="사망보장 체증 · 중도인출"><img src="images/005_002.jpg" alt="2페이지: 낸 보험료만큼 더해지는 사망보장 예시와, 낸 보험료 100%까지 중도인출해도 가입금액 사망보장이 유지되는 목적자금 활용 예시." width="1323" height="1869" loading="lazy"></figure>
-<figure class="slide" data-cap="2형(암보장형) 암 진단 시 보장"><img src="images/005_003.jpg" alt="3페이지: 2형(암보장형) 가입 후 암 진단 시 납입면제와 총 보험료의 150%까지 커지는 사망보장 및 중도인출 한도 예시." width="1323" height="1869" loading="lazy"></figure>
-<figure class="slide" data-cap="보험료 예시 · 가입 시 유의사항"><img src="images/005_004.jpg" alt="4페이지: 1형·2형 7년납·10년납 보험료 예시표, 사망보험금 및 해약환급금 예시표, 가입 시 알아두실 사항." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide on" data-cap="한눈에 보는 상품특징"><img src="images/004_b_001.jpg" alt="1페이지: 삼성 간편 골든종신보험 상품특징. 낸 보험료만큼 사망보장이 체증되는 구조, 낸 만큼 꺼내 써도 보장은 처음 그대로, 2형 암보장형 선택 후 암 진단 시 사망보장 체증과 인출한도 150%. 간편심사 가입 가능 조건 안내." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="사망보장 체증 · 중도인출"><img src="images/004_b_002.jpg" alt="2페이지: 낸 보험료만큼 더해지는 사망보장 예시와, 낸 보험료 100%까지 중도인출해도 가입금액 사망보장이 유지되는 목적자금 활용 예시." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="2형(암보장형) 암 진단 시 보장"><img src="images/004_b_003.jpg" alt="3페이지: 2형(암보장형) 가입 후 암 진단 시 납입면제와 총 보험료의 150%까지 커지는 사망보장 및 중도인출 한도 예시." width="1323" height="1869" loading="lazy"></figure>
+<figure class="slide" data-cap="보험료 예시 · 가입 시 유의사항"><img src="images/004_b_004.jpg" alt="4페이지: 1형·2형 7년납·10년납 보험료 예시표, 사망보험금 및 해약환급금 예시표, 가입 시 알아두실 사항." width="1323" height="1869" loading="lazy"></figure>
 </div><button class="arrow prev" type="button" aria-label="이전 페이지" disabled></button><button class="arrow next" type="button" aria-label="다음 페이지"></button></div>
 <div class="vnav"><button class="arrow down" type="button" aria-label="아래 화면으로"></button></div>
 </main>
@@ -154,7 +170,7 @@ h2 small{display:block;margin-top:2px;font-size:13px;font-weight:500;line-height
 
 <section class="prod contact" aria-label="담당 컨설턴트 연락처" data-short="연락처">
 <header>
-<div class="top"><div class="tags"><span>담당 컨설턴트</span></div><span class="pos"></span></div>
+<div class="top"><div class="tags"><span>담당 컨설턴트</span></div><button class="tocb" type="button" aria-haspopup="dialog" aria-label="목록 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>목록</button></div>
 <h2>연락처</h2>
 </header>
 <main>
@@ -173,7 +189,7 @@ h2 small{display:block;margin-top:2px;font-size:13px;font-weight:500;line-height
 </section>
 <section class="prod ending" aria-label="법인 CEO를 위한 컨설팅" data-short="법인 CEO 컨설팅">
 <header>
-<div class="top"><div class="tags"><span>법인 컨설팅</span><span>하는 일</span></div><span class="pos"></span></div>
+<div class="top"><div class="tags"><span>법인 컨설팅</span><span>하는 일</span></div><button class="tocb" type="button" aria-haspopup="dialog" aria-label="목록 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>목록</button></div>
 <h2>법인 CEO를 위한 컨설팅<small>부자회사, 부자CEO</small></h2>
 <div class="now"><p class="cap">기업의 현재를 진단하고 미래를 설계합니다</p><span class="count">1 / 1</span></div>
 </header>
@@ -279,10 +295,6 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
     if (cover) cover.after(copy); else feed.prepend(copy);
   }
   const secs = [...feed.querySelectorAll(':scope > section')];
-  {
-    const items = secs.filter(x => x.classList.contains('prod') && !x.classList.contains('ending') && !x.classList.contains('contact'));
-    items.forEach((x, i) => { const p = x.querySelector('.pos'); if (p) p.textContent = `상품 ${i + 1} / ${items.length}`; });
-  }
   const prods = secs.filter(s => s.querySelector('.track'));
   const viewer = document.getElementById('viewer');
   const vtrack = document.getElementById('vtrack');
@@ -840,6 +852,98 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
     io.observe(cover);
   }
 
+
+
+  // 목록 팝업: 페이지들을 보고 자동으로 만든다. data-cat이 같은 페이지는 한 대분류 아래 a, b, c…로 묶는다.
+  {
+    const toc = document.createElement('div');
+    toc.className = 'toc';
+    toc.innerHTML = '<div class="toc-box" role="dialog" aria-modal="true" aria-labelledby="tocTitle"><h3 id="tocTitle">목록</h3><ol></ol></div>';
+    document.body.append(toc);
+    const list = toc.querySelector('ol');
+    const rows = [];
+    let n = 0, cat = null, catRow = null, sub = 0;
+    const addRow = (cls, label, mark, target) => {
+      const li = document.createElement('li');
+      li.className = cls;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = mark;
+      b.append(label);
+      li.append(b);
+      list.append(li);
+      const row = { li, b, target };
+      rows.push(row);
+      return row;
+    };
+    secs.forEach(sec => {
+      const c = sec.dataset.cat;
+      if (c) {
+        if (c !== cat) {
+          cat = c; sub = 0;
+          catRow = addRow('cat', c, `<b>${++n}</b>`, sec);
+        }
+        const r = addRow('sub', sec.dataset.short, `<i>${String.fromCharCode(97 + sub++)}.</i>`, sec);
+        r.cat = catRow;
+      } else {
+        cat = null;
+        const label = sec.classList.contains('cover') ? '표지' : sec.dataset.short;
+        addRow('pg', label, `<b>${++n}</b>`, sec);
+      }
+    });
+    let tPushed = false, opener = null;
+    const cur = () => Math.max(0, Math.min(secs.length - 1, Math.round(feed.scrollTop / feed.clientHeight)));
+    function openToc(btn) {
+      opener = btn;
+      const s = secs[cur()];
+      let on = null;
+      rows.forEach(r => {
+        const hit = r.target === s && !r.li.classList.contains('cat');
+        r.li.classList.toggle('on', hit);
+        r.b.removeAttribute('aria-current');
+        if (hit) { on = r; r.b.setAttribute('aria-current', 'page'); }
+      });
+      toc.classList.add('open');
+      (on ? on.b : rows[0].b).focus({ preventScroll: true });
+      if (on) on.li.scrollIntoView({ block: 'nearest' });
+      if (!tPushed) {
+        try { history.pushState({ toc: 1 }, ''); tPushed = true; } catch (e) { tPushed = false; }
+      }
+    }
+    function hideToc() {
+      if (!toc.classList.contains('open')) return;
+      toc.classList.remove('open');
+      if (opener) opener.focus({ preventScroll: true });
+    }
+    function closeToc() {
+      if (tPushed) { tPushed = false; history.back(); }
+      hideToc();
+    }
+    window.addEventListener('popstate', () => { tPushed = false; hideToc(); });
+    document.addEventListener('click', e => {
+      const b = e.target.closest('.tocb');
+      if (b) openToc(b);
+    });
+    toc.addEventListener('click', e => { if (e.target === toc) closeToc(); });
+    rows.forEach(r => r.b.addEventListener('click', () => {
+      const s = secs.indexOf(r.target);
+      opener = null;
+      closeToc();
+      const far = Math.abs(s - cur()) > 2;
+      feed.scrollTo({ top: r.target.offsetTop, behavior: far ? 'auto' : 'smooth' });
+      const t = r.target.querySelector('.tocb');
+      if (t) t.focus({ preventScroll: true });
+    }));
+    document.addEventListener('keydown', e => {
+      if (!toc.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeToc(); return; }
+      if (e.key === 'Tab') {
+        const bs = rows.map(r => r.b), i = bs.indexOf(document.activeElement);
+        e.preventDefault();
+        bs[(i + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
+      }
+    });
+  }
 
   secs.forEach((sec, i) => {
     sec.querySelectorAll('.vnav .up, .vnav .down').forEach(b => {
