@@ -656,6 +656,15 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
     if (Z.el && Z.el !== vtrack.children[Math.round(vtrack.scrollLeft / vtrack.clientWidth)]) zReset();
     const n = vtrack.children.length;
     const k = Math.max(0, Math.min(n - 1, Math.round(vtrack.scrollLeft / vtrack.clientWidth)));
+    if (k !== vCur) {
+      // 다른 페이지로 넘어가면 떠난 페이지는 다시 맨 위(가로 안내장은 왼쪽 끝)로 돌려 둠
+      [...vtrack.children].forEach((pg, j) => {
+        if (j === k) return;
+        pg.scrollTop = 0;
+        pg.scrollLeft = 0;
+        preFit(pg, 'L');
+      });
+    }
     vCur = k;
     vtitle.textContent = `${vProd.dataset.short} ${k + 1}페이지`;
     vcount.textContent = `${k + 1} / ${n}`;
@@ -765,7 +774,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
     Z.s = f.s; Z.tx = f.tx; Z.ty = f.ty;
     zApply();
   }
-  // 높이 맞춤 배율과 위치(side: 'L' 왼쪽 끝부터, 'R' 오른쪽 끝부터)
+  // 높이 맞춤 배율과 위치(side: 'L' 왼쪽 끝부터)
   function fitOf(page, side = page.dataset.side || 'L') {
     const img = page.querySelector('img');
     if (!page.dataset.land || !img.offsetHeight) return null;
@@ -793,7 +802,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
     const keep = Z.el === from ? Z.img.style.transform : '';
     zReset();
     if (keep && from.dataset.land) from.querySelector('img').style.transform = keep;
-    preFit(vtrack.children[k], k < vCur ? 'R' : 'L');
+    preFit(vtrack.children[k], 'L');
     vGo(k);
   }
   let fitT = 0;
