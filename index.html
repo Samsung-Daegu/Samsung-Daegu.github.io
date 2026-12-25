@@ -509,7 +509,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .vtrack::-webkit-scrollbar{display:none}
 .vpage{position:relative;flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;overscroll-behavior-y:contain}
 .vpage img{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;transform-origin:0 0;will-change:transform}
-.vpage[data-land]{overflow:hidden}
+.vpage[data-land]{overflow:hidden;display:flex;align-items:center}
 .vpage[data-land] img{width:auto;max-width:min(100%,900px);max-height:100%}
 .viewer{touch-action:pan-x pan-y}
 .vpage.zoomed{overflow:hidden;touch-action:none}
@@ -693,14 +693,18 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
     vGo(k);
   }
   let fitT = 0;
+  // 축소는 한 장 전체가 화면에 다 들어올 때까지만
+  const zMin = () => Math.min(1, Z.el.clientHeight / Z.img.offsetHeight, Z.el.clientWidth / Z.img.offsetWidth);
   const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
   function panFrom(t, fresh) {
     const b = zBounds();
     g = { type: 'pan', x0: t.clientX, y0: t.clientY, tx0: Z.tx, ty0: Z.ty,
       atL: fresh && Z.tx >= b.maxX - 1, atR: fresh && Z.tx <= b.minX + 1, done: false };
   }
-  vtrack.addEventListener('touchstart', e => {
-    const page = e.target.closest('.vpage');
+  // 손가락이 좌우 화살표 위에 닿아도 확대·축소되게 화면 전체(vstage)에서 받음
+  const vstage = vtrack.parentElement;
+  vstage.addEventListener('touchstart', e => {
+    const page = e.target.closest('.vpage') || (e.touches.length === 2 ? vtrack.children[vCur] : null);
     if (!page) return;
     if (e.touches.length === 2) {
       if (e.cancelable) e.preventDefault();
@@ -708,16 +712,16 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
       const [a, b] = e.touches, r = Z.el.getBoundingClientRect();
       g = { type: 'pinch', d0: dist(a, b), s0: Z.s, tx0: Z.tx, ty0: Z.ty,
         mx0: (a.clientX + b.clientX) / 2 - r.left, my0: (a.clientY + b.clientY) / 2 - r.top };
-    } else if (e.touches.length === 1 && Z.el && Z.s > 1) {
+    } else if (e.touches.length === 1 && Z.el) {
       panFrom(e.touches[0], true);
     }
   }, { passive: false });
-  vtrack.addEventListener('touchmove', e => {
+  vstage.addEventListener('touchmove', e => {
     if (!g || !Z.el) return;
     if (e.cancelable) e.preventDefault();
     if (g.type === 'pinch' && e.touches.length >= 2) {
       const [a, b] = e.touches, r = Z.el.getBoundingClientRect();
-      const s = Math.min(5, Math.max(1, g.s0 * dist(a, b) / g.d0));
+      const s = Math.min(5, Math.max(zMin(), g.s0 * dist(a, b) / g.d0));
       const mx = (a.clientX + b.clientX) / 2 - r.left, my = (a.clientY + b.clientY) / 2 - r.top;
       const ox = Z.img.offsetLeft, oy = Z.img.offsetTop;
       const px = (g.mx0 - ox - g.tx0) / g.s0, py = (g.my0 - oy - g.ty0) / g.s0;
@@ -738,21 +742,21 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
   function touchEnd(e) {
     if (!Z.el) { g = null; return; }
     if (e.touches.length === 0) {
-      if (Z.s <= 1.03) zReset();
+      if (Math.abs(Z.s - 1) <= 0.03) zReset();
       g = null;
-    } else if (e.touches.length === 1 && Z.s > 1) {
+    } else if (e.touches.length === 1) {
       panFrom(e.touches[0], false);
     }
   }
-  vtrack.addEventListener('touchend', touchEnd);
-  vtrack.addEventListener('touchcancel', touchEnd);
+  vstage.addEventListener('touchend', touchEnd);
+  vstage.addEventListener('touchcancel', touchEnd);
 
   // PC: 마우스로 끌어서 좌우 페이지 넘기기
   let md = null;
   // PC: 확대된(가로 안내장 높이 맞춤 포함) 화면은 마우스로 끌어서 좌우·위아래로 움직이고, 끝에서 더 끌면 다음 장
   let mz = null;
   vtrack.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse' || e.button !== 0 || !Z.el || Z.s <= 1) return;
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !Z.el) return;
     const b = zBounds();
     mz = { x: e.clientX, y: e.clientY, tx0: Z.tx, ty0: Z.ty, atL: Z.tx >= b.maxX - 1, atR: Z.tx <= b.minX + 1, moved: false, id: e.pointerId };
   });
