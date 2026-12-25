@@ -32,6 +32,7 @@ header{flex:none;background:var(--brown);color:#fff;padding:calc(12px + env(safe
 .tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--gold2);color:var(--brown);font-weight:600}
 .tocb{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 13px 0 11px;border-radius:999px;border:1px solid var(--gold2);background:var(--gold2);color:var(--brown);font-size:13px;font-weight:700;-webkit-tap-highlight-color:transparent}
 .tocb svg{width:15px;height:15px}
+header:has(.tocb){cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media (hover:hover){.tocb:hover{filter:brightness(1.07)}}
 .toc{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px clamp(0px, (100vw - 340px) / 2, 20px);background:rgba(20,12,8,.55)}
 .toc.open{display:flex}
@@ -1385,7 +1386,9 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
     }
     window.addEventListener('popstate', () => { tPushed = false; hideToc(); });
     document.addEventListener('click', e => {
-      const b = e.target.closest('.tocb');
+      let b = e.target.closest('.tocb');
+      // 제목줄(header) 아무 데나 눌러도 그 페이지의 목록 버튼처럼 열기 (끌어서 넘긴 경우는 제외)
+      if (!b && !feedDragged) { const h = e.target.closest('header'); b = h && h.querySelector('.tocb'); }
       if (b) openToc(b);
     });
     toc.addEventListener('click', e => { if (e.target === toc) closeToc(); });
