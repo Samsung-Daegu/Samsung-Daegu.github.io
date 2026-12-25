@@ -33,7 +33,7 @@ header{flex:none;background:var(--brown);color:#fff;padding:calc(12px + env(safe
 .tocb{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 13px 0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:600;-webkit-tap-highlight-color:transparent}
 .tocb svg{width:15px;height:15px}
 @media (hover:hover){.tocb:hover{background:rgba(255,255,255,.24)}}
-.toc{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,12,8,.55)}
+.toc{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px clamp(0px, (100vw - 340px) / 2, 20px);background:rgba(20,12,8,.55)}
 .toc.open{display:flex}
 .toc-box{width:min(var(--tw,340px),100%);max-height:100%;display:flex;flex-direction:column;background:var(--card);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden}
 .toc-box h3{flex:none;margin:0;padding:15px 20px;background:var(--brown);color:#fff;font-size:17px;font-weight:700}
